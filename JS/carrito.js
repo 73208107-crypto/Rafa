@@ -18,7 +18,19 @@ function abrirCerrarCarrito() {
   fondo.classList.toggle('abierto');
 }
 
-// 4. Agregar un producto al carrito
+// 4. Mostrar notificación Toast de Bootstrap al agregar un producto
+function mostrarToast(nombreProducto) {
+  const toastElemento = document.getElementById('toast-carrito');
+  const toastMensaje = document.getElementById('toast-carrito-mensaje');
+
+  if (!toastElemento || !toastMensaje || typeof bootstrap === 'undefined') return;
+
+  toastMensaje.textContent = `Se agregó "${nombreProducto}" al carrito.`;
+  const toast = bootstrap.Toast.getOrCreateInstance(toastElemento, { delay: 2500 });
+  toast.show();
+}
+
+// 5. Agregar un producto al carrito
 function agregarAlCarrito(nombre, precio) {
   // Buscamos si el producto ya existe en el carrito
   const producto = carrito.find((item) => item.nombre === nombre);
@@ -31,18 +43,10 @@ function agregarAlCarrito(nombre, precio) {
 
   guardarCarrito();
   mostrarCarrito();
-  abrirCarritoSiEstaCerrado();
+  mostrarToast(nombre);
 }
 
-// Abre el carrito automáticamente al agregar un producto para ver el cambio
-function abrirCarritoSiEstaCerrado() {
-  const panel = document.getElementById('carrito-panel');
-  const fondo = document.getElementById('carrito-fondo');
-  panel.classList.add('abierto');
-  fondo.classList.add('abierto');
-}
-
-// 5. Sumar o restar cantidad de un producto
+// 6. Sumar o restar cantidad de un producto
 function cambiarCantidad(indice, cambio) {
   carrito[indice].cantidad += cambio;
 
@@ -55,21 +59,21 @@ function cambiarCantidad(indice, cambio) {
   mostrarCarrito();
 }
 
-// 6. Eliminar un producto del carrito
+// 7. Eliminar un producto del carrito
 function eliminarDelCarrito(indice) {
   carrito.splice(indice, 1);
   guardarCarrito();
   mostrarCarrito();
 }
 
-// 7. Vaciar todo el carrito
+// 8. Vaciar todo el carrito
 function vaciarCarrito() {
   carrito = [];
   guardarCarrito();
   mostrarCarrito();
 }
 
-// 8. Mostrar los productos, el contador y el total en pantalla
+// 9. Mostrar los productos, el contador y el total en pantalla
 function mostrarCarrito() {
   const lista = document.getElementById('carrito-lista');
   const totalTexto = document.getElementById('carrito-total');
@@ -119,7 +123,7 @@ function mostrarCarrito() {
   contador.textContent = cantidadTotal;
 }
 
-// 9. Finalizar pedido y enviar resumen por WhatsApp
+// 10. Finalizar pedido y enviar resumen por WhatsApp
 function finalizarCompra() {
   if (carrito.length === 0) {
     alert('Tu carrito está vacío. Agrega algún producto primero.');
@@ -144,5 +148,5 @@ function finalizarCompra() {
   abrirCerrarCarrito();
 }
 
-// 10. Al cargar la página, dibujamos el carrito guardado
+// 11. Al cargar la página, dibujamos el carrito guardado
 document.addEventListener('DOMContentLoaded', mostrarCarrito);
