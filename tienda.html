@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de Suplementos - Rafa Medicina Regenerativa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor fila">
+      <a class="marca" href="index.html"><img src="img/logo.png" alt="Rafa"> Rafa</a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="doctora.html">La doctora</a>
+        <a href="consultorio.html">Consultorio</a>
+        <a class="boton" href="contacto.html">Reservar cita</a>
+        <button type="button" class="btn-carrito" onclick="abrirCerrarCarrito()">
+          Carrito <span class="carrito-contador" id="carrito-contador">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- CATEGORÍA 1: COLÁGENOS -->
+    <section class="seccion" id="tienda">
+      <div class="contenedor">
+        <h1>Tienda de Suplementos</h1>
+        <p class="lead">Suplementos recomendados para el cuidado articular, recuperación física y movilidad.</p>
+
+        <h2 class="subtitulo-tienda">Colágenos para Regeneración y Recuperación</h2>
+        <div class="columnas tres">
+          <div class="tarjeta producto">
+            <div>
+              <span class="tienda-origen">Disponible en Falabella Perú</span>
+              <h3>Colágeno con Magnesio y Vitamina C Ana María Lajusticia</h3>
+              <p>Polvo de alta absorción que aporta aminoácidos estructurales para regenerar el cartílago, acompañado de vitamina C y magnesio para la síntesis proteica.</p>
+            </div>
+            <div class="producto-pie">
+              <span class="precio-producto">S/ 119.00</span>
+              <button type="button" class="boton" onclick="agregarAlCarrito('Colágeno con Magnesio y Vitamina C Ana María Lajusticia', 119)">+ Agregar</button>
+            </div>
+          </div>
+
+          <div class="tarjeta producto">
+            <div>
+              <span class="tienda-origen">Disponible en Organix Perú</span>
+              <h3>Colágeno Pro Athlete Organix Perú</h3>
+              <p>Suplemento en polvo enfocado en la recuperación física que combina colágeno con un perfil completo de aminoácidos.</p>
+            </div>
+            <div class="producto-pie">
+              <span class="precio-producto">S/ 129.90</span>
+              <button type="button" class="boton" onclick="agregarAlCarrito('Colágeno Pro Athlete Organix Perú', 129.90)">+ Agregar</button>
+            </div>
+          </div>
+
+          <div class="tarjeta producto">
+            <div>
+              <span class="tienda-origen">Disponible en Mifarma</span>
+              <h3>Colágeno Marino Hidrolizado con Cúrcuma Drasanvi</h3>
+              <p>Mezcla en polvo sabor limón enriquecida con magnesio, vitamina C y cúrcuma para unir soporte estructural con alivio inflamatorio.</p>
+            </div>
+            <div class="producto-pie">
+              <span class="precio-producto">S/ 139.00</span>
+              <button type="button" class="boton" onclick="agregarAlCarrito('Colágeno Marino Hidrolizado con Cúrcuma Drasanvi', 139)">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍA 2: FÓRMULAS COMPLEJAS -->
+    <section class="seccion beige">
+      <div class="contenedor">
+        <h2>Fórmulas Complejas para Cartílago y Movilidad</h2>
+        <p class="lead">Combinaciones avanzadas pensadas para lubricar articulaciones y reducir la rigidez.</p>
+
+        <div class="columnas dos-productos">
+          <div class="tarjeta producto">
+            <div>
+              <span class="tienda-origen">Disponible en Falabella Perú</span>
+              <h3>Glucosamina Condroitina MSM NOW Foods</h3>
+              <p>Cápsulas diseñadas para lubricar la articulación, mantener la elasticidad del cartílago y reducir la rigidez tras el desgaste físico.</p>
+            </div>
+            <div class="producto-pie">
+              <span class="precio-producto">S/ 159.00</span>
+              <button type="button" class="boton" onclick="agregarAlCarrito('Glucosamina Condroitina MSM NOW Foods', 159)">+ Agregar</button>
+            </div>
+          </div>
+
+          <div class="tarjeta producto">
+            <div>
+              <span class="tienda-origen">Disponible en Inkafarma</span>
+              <h3>Colagzen Nutrizen</h3>
+              <p>Fórmula en polvo sabor arándanos que integra colágeno hidrolizado, glucosamina, condroitina, cúrcuma y cartílago de tiburón en una sola toma.</p>
+            </div>
+            <div class="producto-pie">
+              <span class="precio-producto">S/ 80.00</span>
+              <button type="button" class="boton" onclick="agregarAlCarrito('Colagzen Nutrizen', 80)">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="nota-precios">* Precios referenciales en soles (S/). Consulta con la doctora cuál es el complemento ideal para tu tratamiento.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PANEL DEL CARRITO DE COMPRAS -->
+  <div class="carrito-fondo" id="carrito-fondo" onclick="abrirCerrarCarrito()"></div>
+  <aside class="carrito-panel" id="carrito-panel">
+    <div class="carrito-cabecera">
+      <h3>Tu carrito</h3>
+      <button type="button" class="carrito-cerrar" onclick="abrirCerrarCarrito()">&times;</button>
+    </div>
+    <div class="carrito-lista" id="carrito-lista"></div>
+    <div class="carrito-pie">
+      <div class="carrito-total-fila">
+        <span>Total:</span>
+        <strong id="carrito-total">S/ 0.00</strong>
+      </div>
+      <button type="button" class="boton" onclick="finalizarCompra()">Pedir por WhatsApp</button>
+      <button type="button" class="btn-vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <footer class="pie">
+    <p>&copy; Dra. Yenifer Alvarado Amau · Médico cirujano · CMP 095983</p>
+    <p>La información de este sitio es orientativa y no reemplaza una consulta médica.</p><br>
+    <p>Josue Braham Torres Cueva (0%)</p>
+    <p>Cristian Josue Muñoz Farfan (0%)</p>
+    <p>Zoran Joshua Verastegui Alvarado (100%)</p>
+    <p>Guillermo Augusto Huaraca Paico (100%)</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/carrito.js"></script>
+</body>
+</html>
